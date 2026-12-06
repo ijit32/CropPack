@@ -22,6 +22,7 @@ public class MainWindow : Gtk.ApplicationWindow {
 
     private Gtk.Button open_button;
     private Gtk.Button save_button;
+    private Gtk.Button save_project_button;
     private Gtk.Button undo_button;
     private Gtk.Button redo_button;
     private Gtk.Button zoom_out_button;
@@ -188,7 +189,7 @@ public class MainWindow : Gtk.ApplicationWindow {
         save_button.set_sensitive (false);
         save_button.clicked.connect (show_save_dialog);
 
-        var save_project_button = make_icon_button ("document-save-as-symbolic", "Save project (Ctrl+S)");
+        save_project_button = make_icon_button ("document-save-as-symbolic", "Save project (Ctrl+S)");
         save_project_button.set_sensitive (false);
         save_project_button.clicked.connect (show_save_project_dialog);
 
@@ -420,7 +421,11 @@ public class MainWindow : Gtk.ApplicationWindow {
     private void show_open_error (string message) { var dialog = new Gtk.MessageDialog (this, Gtk.DialogFlags.MODAL, Gtk.MessageType.ERROR, Gtk.ButtonsType.CLOSE, "Error"); dialog.format_secondary_text ("%s", message); dialog.run (); dialog.destroy (); }
     private void install_drag_and_drop () { Gtk.TargetEntry entry = { "text/uri-list", 0, 0 }; Gtk.TargetEntry[] targets = { entry }; Gtk.drag_dest_set (this, Gtk.DestDefaults.ALL, targets, Gdk.DragAction.COPY); drag_data_received.connect (on_drag_data_received); }
     private void on_drag_data_received (Gdk.DragContext c, int x, int y, Gtk.SelectionData d, uint i, uint t) { var u = d.get_uris (); if (u != null && u.length > 0) open_file (GLib.File.new_for_uri (u[0])); Gtk.drag_finish (c, true, false, t); }
-    private void sync_document_state () { empty_state.set_visible (document == null); update_status (); }
+    private void sync_document_state () {
+        empty_state.set_visible (document == null);
+        save_project_button.set_sensitive (document != null);
+        update_status ();
+    }
     private void update_status () {
         var current = document;
         if (current == null) { image_label.set_text ("No image"); boxes_label.set_text ("0 boxes"); output_label.set_text ("Output: —"); save_button.set_sensitive (false); }
