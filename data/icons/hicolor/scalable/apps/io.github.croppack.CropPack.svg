@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- Rounded app tile -->
+  <rect x="4" y="4" width="120" height="120" rx="26" fill="#3584e4"/>
+
+  <!-- Stacked crop strips, left-aligned, with crop-corner marks -->
+  <g fill="#ffffff">
+    <rect x="24" y="19" width="80" height="18" rx="3"/>
+    <rect x="24" y="43" width="52" height="18" rx="3"/>
+    <rect x="24" y="67" width="66" height="18" rx="3"/>
+    <rect x="24" y="91" width="38" height="18" rx="3"/>
+  </g>
+
+  <g fill="none" stroke="#3584e4" stroke-width="2"
+     stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+    <!-- strip 1 -->
+    <path d="M28 26V23H31"/>
+    <path d="M100 30V33H97"/>
+    <!-- strip 2 -->
+    <path d="M28 50V47H31"/>
+    <path d="M72 54V57H69"/>
+    <!-- strip 3 -->
+    <path d="M28 74V71H31"/>
+    <path d="M86 78V81H83"/>
+    <!-- strip 4 -->
+    <path d="M28 98V95H31"/>
+    <path d="M58 102V105H55"/>
+  </g>
+</svg>

@@ -1,0 +1,12 @@
+# Build directory
+build/
+
+# IDE/Editor files
+.vscode/
+.idea/
+*.swp
+*~
+
+# Generated files (if any occur in src/)
+*.o
+*.c

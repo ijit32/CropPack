@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=CropPack
+GenericName=Image Crop Packer
+Comment=Crop multiple regions of an image and stack them into one
+Exec=croppack %f
+Icon=io.github.croppack.CropPack
+Terminal=false
+Categories=Graphics;Photography;
+MimeType=image/png;image/jpeg;image/webp;
+Keywords=crop;image;photo;stack;pack;compose;
+StartupNotify=true
+StartupWMClass=croppack

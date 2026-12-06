@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.croppack.CropPack</id>
+  <name>CropPack</name>
+  <summary>Crop multiple regions and stack them into one image</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <developer_name>CropPack Contributors</developer_name>
+
+  <description>
+    <p>
+      CropPack turns one image into a tidy stack of crops. Open a JPG, PNG or WebP
+      file, draw as many rectangular regions as you need, and CropPack packs them
+      vertically into a single output image with no gaps between the pieces.
+    </p>
+    <p>
+      Crops can be aligned to the left or to the right of the output. When a crop is
+      narrower than the widest one, the remaining space is padded with transparency
+      for PNG output or with white for JPEG, so the composition stays flush and
+      predictable.
+    </p>
+    <p>
+      The editor is built for quick, precise work: zoom and pan the source, resize
+      and delete crop boxes, lock an aspect ratio, nudge selections with the
+      keyboard, and watch the packed result update in a live preview.
+    </p>
+    <ul>
+      <li>Draw multiple rectangular crop regions on a single image</li>
+      <li>Stack crops vertically with no gaps, aligned left or right</li>
+      <li>Live output preview while you edit</li>
+      <li>Resizable and deletable crop boxes with aspect ratio lock</li>
+      <li>Zoom, pan, undo/redo, and keyboard nudging</li>
+      <li>Crop list sidebar with reordering</li>
+      <li>Drag and drop an image onto the window to open it</li>
+    </ul>
+  </description>
+
+  <launchable type="desktop-id">io.github.croppack.CropPack.desktop</launchable>
+
+  <provides>
+    <binary>croppack</binary>
+  </provides>
+
+  <categories>
+    <category>Graphics</category>
+    <category>Photography</category>
+  </categories>
+
+  <url type="homepage">https://example.com/croppack</url>
+
+  <content_rating type="oars-1.1"/>
+
+  <releases>
+    <release version="0.1.0" date="2026-12-06">
+      <description>
+        <p>First development snapshot: application skeleton, image opening, and canvas.</p>
+      </description>
+    </release>
+  </releases>
+</component>
