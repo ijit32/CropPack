@@ -74,11 +74,13 @@ The bottom section lists every crop box you've created. Clicking a row in the li
 
 ---
 
-## 5. Saving Your Work
+## 5. Saving, Exporting, and Projects
 
-When you are ready to export the packed image:
-1.  Click the **Save** icon in the header bar or press `Ctrl + S`.
-2.  Choose your file name and format (PNG or JPEG).
+CropPack distinguishes between saving your editing project and exporting the final composite image:
+
+*   **Save Project (`Ctrl + S`)**: Saves your project layout (source image path and crop boxes with their exact order) to a `.crop` project file. You can reopen this file later to continue editing.
+*   **Open Project (`Ctrl + Shift + O`)**: Loads an existing `.crop` project file.
+*   **Export Image (`Ctrl + E`)**: Rasterises and saves your crop stack as a final PNG or JPEG image.
 
 **Padding Behavior**:
 *   **PNG**: Any padding added for alignment will be perfectly transparent.
@@ -91,7 +93,9 @@ When you are ready to export the packed image:
 | Action | Shortcut |
 | :--- | :--- |
 | **Open Image** | `Ctrl + O` |
-| **Save Output** | `Ctrl + S` |
+| **Open Project** | `Ctrl + Shift + O` |
+| **Save Project** | `Ctrl + S` |
+| **Export Image** | `Ctrl + E` |
 | **Undo** | `Ctrl + Z` |
 | **Redo** | `Ctrl + Shift + Z` |
 | **Zoom In** | `Ctrl + Plus` or `Scroll Up` |
