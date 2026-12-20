@@ -34,6 +34,12 @@ public class MainWindow : Gtk.ApplicationWindow {
     private bool syncing_align = false;
     private Gtk.ShortcutsWindow? shortcuts_window = null;
 
+    private Gtk.MenuItem? menu_save_project_item = null;
+    private Gtk.MenuItem? menu_export_item = null;
+    private Gtk.MenuItem? menu_undo_item = null;
+    private Gtk.MenuItem? menu_redo_item = null;
+    private Gtk.MenuItem? menu_close_tab_item = null;
+
     public MainWindow (Gtk.Application app) {
         Object (
             application: app,
@@ -200,24 +206,69 @@ public class MainWindow : Gtk.ApplicationWindow {
         return make_icon_button (chosen, tooltip);
     }
 
+    private static Gtk.MenuItem make_menu_item (string label, uint accel_key, Gdk.ModifierType accel_mods) {
+        var item = new Gtk.MenuItem ();
+        var accel_label = new Gtk.AccelLabel (label);
+        accel_label.set_use_underline (true);
+        accel_label.set_xalign (0.0f);
+        if (accel_key != 0) {
+            accel_label.set_accel (accel_key, accel_mods);
+        }
+        item.add (accel_label);
+        return item;
+    }
+
     private Gtk.Widget build_menu_button () {
         var menu = new Gtk.Menu ();
+        var ctrl = Gdk.ModifierType.CONTROL_MASK;
+        var ctrl_shift = Gdk.ModifierType.CONTROL_MASK | Gdk.ModifierType.SHIFT_MASK;
 
-        var new_item = new Gtk.MenuItem.with_label ("New Project");
+        var new_item = make_menu_item ("_New Project", Gdk.Key.n, ctrl);
         new_item.activate.connect (() => { new_project (); });
         menu.append (new_item);
+
+        var open_image_item = make_menu_item ("Open _Image…", Gdk.Key.o, ctrl);
+        open_image_item.activate.connect (show_open_dialog);
+        menu.append (open_image_item);
+
+        var open_project_item = make_menu_item ("Open _Project…", Gdk.Key.o, ctrl_shift);
+        open_project_item.activate.connect (show_open_project_dialog);
+        menu.append (open_project_item);
         menu.append (new Gtk.SeparatorMenuItem ());
 
-        var shortcuts_item = new Gtk.MenuItem.with_label ("Keyboard Shortcuts");
+        menu_save_project_item = make_menu_item ("_Save Project", Gdk.Key.s, ctrl);
+        menu_save_project_item.activate.connect (show_save_project_dialog);
+        menu.append (menu_save_project_item);
+
+        menu_export_item = make_menu_item ("_Export Image…", Gdk.Key.e, ctrl);
+        menu_export_item.activate.connect (show_save_dialog);
+        menu.append (menu_export_item);
+        menu.append (new Gtk.SeparatorMenuItem ());
+
+        menu_undo_item = make_menu_item ("_Undo", Gdk.Key.z, ctrl);
+        menu_undo_item.activate.connect (perform_undo);
+        menu.append (menu_undo_item);
+
+        menu_redo_item = make_menu_item ("_Redo", Gdk.Key.z, ctrl_shift);
+        menu_redo_item.activate.connect (perform_redo);
+        menu.append (menu_redo_item);
+        menu.append (new Gtk.SeparatorMenuItem ());
+
+        menu_close_tab_item = make_menu_item ("_Close Tab", Gdk.Key.w, ctrl);
+        menu_close_tab_item.activate.connect (close_active_tab);
+        menu.append (menu_close_tab_item);
+        menu.append (new Gtk.SeparatorMenuItem ());
+
+        var shortcuts_item = make_menu_item ("_Keyboard Shortcuts", Gdk.Key.F1, 0);
         shortcuts_item.activate.connect (show_shortcuts);
         menu.append (shortcuts_item);
-        menu.append (new Gtk.SeparatorMenuItem ());
 
-        var about_item = new Gtk.MenuItem.with_label ("About CropPack");
+        var about_item = make_menu_item ("_About CropPack", 0, 0);
         about_item.activate.connect (show_about);
         menu.append (about_item);
+        menu.append (new Gtk.SeparatorMenuItem ());
 
-        var quit_item = new Gtk.MenuItem.with_label ("Quit");
+        var quit_item = make_menu_item ("_Quit", Gdk.Key.q, ctrl);
         quit_item.activate.connect (request_quit);
         menu.append (quit_item);
 
@@ -484,6 +535,11 @@ public class MainWindow : Gtk.ApplicationWindow {
             save_button.set_sensitive (false);
             undo_button.set_sensitive (false);
             redo_button.set_sensitive (false);
+            if (menu_save_project_item != null) menu_save_project_item.set_sensitive (false);
+            if (menu_export_item != null) menu_export_item.set_sensitive (false);
+            if (menu_undo_item != null) menu_undo_item.set_sensitive (false);
+            if (menu_redo_item != null) menu_redo_item.set_sensitive (false);
+            if (menu_close_tab_item != null) menu_close_tab_item.set_sensitive (false);
             syncing_align = true;
             align_left_button.set_active (true);
             align_right_button.set_active (false);
@@ -519,6 +575,14 @@ public class MainWindow : Gtk.ApplicationWindow {
         save_button.set_sensitive (view.can_export);
         undo_button.set_sensitive (view.can_undo);
         redo_button.set_sensitive (view.can_redo);
+
+        if (menu_save_project_item != null) menu_save_project_item.set_sensitive (view.can_save_project);
+        if (menu_export_item != null) menu_export_item.set_sensitive (view.can_export);
+        if (menu_undo_item != null) menu_undo_item.set_sensitive (view.can_undo);
+        if (menu_redo_item != null) menu_redo_item.set_sensitive (view.can_redo);
+        if (menu_close_tab_item != null) {
+            menu_close_tab_item.set_sensitive (!(view.is_blank && notebook.get_n_pages () == 1));
+        }
 
         syncing_align = true;
         align_left_button.set_active (view.align_left);
@@ -726,6 +790,10 @@ public class MainWindow : Gtk.ApplicationWindow {
             }
         }
         if (shortcuts_window != null) {
+            // Builder-created sections default to hidden until show_all();
+            // present() alone leaves the window stuck on its internal
+            // search-results page.
+            shortcuts_window.show_all ();
             shortcuts_window.present ();
         }
     }
