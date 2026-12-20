@@ -2,6 +2,7 @@ croppack_sources = files(
   'main.vala',
   'Application.vala',
   'MainWindow.vala',
+  'DocumentView.vala',
   'ImageDocument.vala',
   'CropBox.vala',
   'CropCanvas.vala',

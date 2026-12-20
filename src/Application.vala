@@ -2,6 +2,8 @@ namespace CropPack {
 
 public class Application : Gtk.Application {
 
+    private MainWindow? window = null;
+
     public Application () {
         Object (
             application_id: "io.github.croppack.CropPack",
@@ -9,17 +11,33 @@ public class Application : Gtk.Application {
         );
     }
 
-    protected override void activate () {
-        var window = new MainWindow (this);
+    private void ensure_window () {
+        if (window == null) {
+            window = new MainWindow (this);
+            window.destroy.connect (() => { window = null; });
+        }
         window.present ();
     }
 
-    protected override void open (GLib.File[] files, string hint) {
-        var window = new MainWindow (this);
-        window.present ();
+    protected override void activate () {
+        ensure_window ();
+    }
 
-        if (files.length > 0) {
-            window.open_file (files[0]);
+    protected override void open (GLib.File[] files, string hint) {
+        ensure_window ();
+
+        var win = window;
+        if (win == null) {
+            return;
+        }
+
+        foreach (var file in files) {
+            var path = file.get_path ();
+            if (path != null && path.down ().has_suffix (".crop")) {
+                win.open_project (path);
+            } else {
+                win.open_file (file);
+            }
         }
     }
 }
